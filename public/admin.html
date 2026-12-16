@@ -10,13 +10,22 @@
   <meta name="theme-color" content="#0b5345">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --c-teal-1:#0b5345; --c-teal-2:#1a9e8e; --c-teal-soft:#effbf7; --c-teal-soft2:#dcf6ec; --c-teal-border:#a7e3d7;
+      --c-green-1:#047857; --c-green-2:#10b981; --c-green-soft:#eefaf3; --c-green-soft2:#d9f6e6; --c-green-border:#a7e8c8;
+      --c-blue-1:#1d4ed8; --c-blue-2:#38bdf8; --c-blue-soft:#eff4ff; --c-blue-soft2:#dde9ff; --c-blue-border:#bcd1fb;
+      --c-violet-1:#6d28d9; --c-violet-2:#a78bfa; --c-violet-soft:#f6f1ff; --c-violet-soft2:#e9ddff; --c-violet-border:#d6c6fb;
+      --c-amber-1:#b45309; --c-amber-2:#fbbf24; --c-amber-soft:#fff9ee; --c-amber-soft2:#ffeecf; --c-amber-border:#f6d391;
+      --c-red-1:#b91c1c; --c-red-2:#f87171; --c-red-soft:#fef3f3; --c-red-soft2:#fee3e3; --c-red-border:#fbb6b6;
+    }
     *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
     body { font-family: 'Inter', sans-serif; background: #f1f5f9; color: #1a2a3a; min-height: 100vh; transition: background 0.3s, color 0.3s; }
     body.dark { background: #0f172a; color: #e2e8f0; }
-    body.dark .table-wrapper, body.dark .stat-card, body.dark .cal-day, body.dark .modal-box, body.dark .stats-chart { background: #1e293b; }
+    body.dark .table-wrapper, body.dark .cal-day, body.dark .modal-box, body.dark .stats-chart { background: #1e293b; }
     body.dark td { border-color: #334155; }
     body.dark table tr:hover td { background: #334155; }
-    body.dark .stat-card .num { color: #7fdbd0; }
+    body.dark .stat-card .num { color: #fff; }
+    body.dark .stat-card .label { color: rgba(255,255,255,0.92); }
     body.dark .cal-day { border-color: #334155; }
     body.dark .cal-day:hover { background: #334155; }
     body.dark .cal-day .day-num { color: #e2e8f0; }
@@ -25,9 +34,35 @@
     body.dark .modal-box input, body.dark .modal-box select, body.dark .modal-box textarea, body.dark .search-box, body.dark input[type="date"] { background: #334155; border-color: #475569; color: #e2e8f0; }
     body.dark .dg-name, body.dark .dg-monto { background: #334155; border-color: #475569 !important; color: #e2e8f0; }
     .dg-name, .dg-monto { border: 2px solid #e2e8f0; }
-    body.dark .btn-outline { background: #334155; color: #e2e8f0; border-color: #475569; }
-    body.dark .filtro-btn { background: #334155; color: #94a3b8; border-color: #475569; }
-    body.dark .filtro-btn.active { background: #7fdbd0; color: #0f172a; border-color: #7fdbd0; }
+    body.dark .btn-outline { background: #263449; color: #cbd5e1; border-color: #3f5170; }
+    body.dark .btn-outline:hover { background: rgba(56,189,248,0.14); color:#93c5fd; border-color:#38bdf8; }
+    body.dark .btn-danger { background: rgba(248,113,113,0.14); color:#fca5a5; border-color:rgba(248,113,113,0.42); }
+    body.dark .btn-danger:hover { background: rgba(248,113,113,0.24); border-color:#f87171; }
+    body.dark .btn-success { background: rgba(16,185,129,0.14); color:#6ee7b7; border-color:rgba(16,185,129,0.42); }
+    body.dark .btn-success:hover { background: rgba(16,185,129,0.24); border-color:#10b981; }
+    body.dark .btn-warning, body.dark .btn-block { background: rgba(251,191,36,0.14); color:#fcd34d; border-color:rgba(251,191,36,0.42); }
+    body.dark .btn-warning:hover, body.dark .btn-block:hover { background: rgba(251,191,36,0.24); border-color:#fbbf24; }
+    body.dark .btn-soft-teal { background:rgba(26,158,142,0.16); color:#7fdbd0; border-color:rgba(26,158,142,0.48); }
+    body.dark .btn-soft-teal:hover { background:rgba(26,158,142,0.28); border-color:#2dd4bf; }
+    body.dark .btn-soft-green { background:rgba(16,185,129,0.15); color:#6ee7b7; border-color:rgba(16,185,129,0.46); }
+    body.dark .btn-soft-green:hover { background:rgba(16,185,129,0.27); border-color:#34d399; }
+    body.dark .btn-soft-blue { background:rgba(56,189,248,0.14); color:#93c5fd; border-color:rgba(56,189,248,0.46); }
+    body.dark .btn-soft-blue:hover { background:rgba(56,189,248,0.26); border-color:#38bdf8; }
+    body.dark .btn-soft-violet { background:rgba(167,139,250,0.16); color:#c4b5fd; border-color:rgba(167,139,250,0.46); }
+    body.dark .btn-soft-violet:hover { background:rgba(167,139,250,0.28); border-color:#a78bfa; }
+    body.dark .btn-soft-amber { background:rgba(251,191,36,0.14); color:#fcd34d; border-color:rgba(251,191,36,0.46); }
+    body.dark .btn-soft-amber:hover { background:rgba(251,191,36,0.26); border-color:#fbbf24; }
+    body.dark .filtro-btn { background: #263449; color: #94a3b8; border-color: #3f5170; }
+    body.dark .filtro-btn[data-filter="todas"] { background:rgba(26,158,142,0.14); color:#7fdbd0; border-color:rgba(26,158,142,0.42); }
+    body.dark .filtro-btn[data-filter="hoy"] { background:rgba(16,185,129,0.13); color:#6ee7b7; border-color:rgba(16,185,129,0.42); }
+    body.dark .filtro-btn[data-filter="proximas"] { background:rgba(56,189,248,0.13); color:#93c5fd; border-color:rgba(56,189,248,0.42); }
+    body.dark .filtro-btn[data-filter="pasadas"] { background:rgba(167,139,250,0.14); color:#c4b5fd; border-color:rgba(167,139,250,0.42); }
+    body.dark .filtro-btn[data-filter="canceladas"] { background:rgba(248,113,113,0.13); color:#fca5a5; border-color:rgba(248,113,113,0.42); }
+    body.dark .filtro-btn[data-filter="todas"].active { background:linear-gradient(135deg,#0b5345,#1a9e8e); color:#fff; border-color:transparent; box-shadow:0 4px 12px rgba(11,83,69,0.42); }
+    body.dark .filtro-btn[data-filter="hoy"].active { background:linear-gradient(135deg,#047857,#10b981); color:#fff; border-color:transparent; box-shadow:0 4px 12px rgba(4,120,87,0.42); }
+    body.dark .filtro-btn[data-filter="proximas"].active { background:linear-gradient(135deg,#1d4ed8,#38bdf8); color:#fff; border-color:transparent; box-shadow:0 4px 12px rgba(29,78,216,0.42); }
+    body.dark .filtro-btn[data-filter="pasadas"].active { background:linear-gradient(135deg,#6d28d9,#a78bfa); color:#fff; border-color:transparent; box-shadow:0 4px 12px rgba(109,40,217,0.42); }
+    body.dark .filtro-btn[data-filter="canceladas"].active { background:linear-gradient(135deg,#b91c1c,#f87171); color:#fff; border-color:transparent; box-shadow:0 4px 12px rgba(185,28,28,0.42); }
     body.dark .btn-trat { background: #334155; border-color: #475569; color: #e2e8f0; }
     body.dark .btn-trat:hover { background: #7fdbd0; color: #0f172a; }
     body.dark .bar { background: #7fdbd0; }
@@ -45,31 +80,65 @@
     .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .search-box { padding: 10px 14px; border: 2px solid #e2e8f0; border-radius: 10px; font-size: 0.85rem; font-family: inherit; outline: none; width: 200px; }
     .search-box:focus { border-color: #1a9e8e; }
-    .btn-sm { padding: 8px 16px; border-radius: 8px; font-size: 0.8rem; font-family: inherit; font-weight: 600; cursor: pointer; border: none; transition: all 0.2s; }
-    .btn-primary { background: #1a9e8e; color: #fff; }
-    .btn-primary:hover { background: #0e6b58; }
-    .btn-outline { background: #fff; color: #1a2a3a; border: 2px solid #e2e8f0; }
-    .btn-outline:hover { border-color: #1a9e8e; }
-    .btn-danger { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
-    .btn-danger:hover { background: #fee2e2; }
-    .btn-success { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
-    .btn-success:hover { background: #d1fae5; }
-    .btn-warning { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
-    .btn-warning:hover { background: #fef3c7; }
-    .btn-block { background: #f5f3ff; color: #5b21b6; border: 1px solid #ddd6fe; }
-    .btn-block:hover { background: #ede9fe; }
-    .btn-xs { padding: 4px 10px; border-radius: 6px; font-size: 0.7rem; font-family: inherit; font-weight: 600; cursor: pointer; border: none; transition: all 0.2s; }
+    .btn-sm { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:9px 15px; border-radius:10px; font-size:0.8rem; font-family:inherit; font-weight:700; line-height:1.2; cursor:pointer; border:1.5px solid transparent; transition:all 0.2s; }
+    .btn-primary { background:linear-gradient(135deg,var(--c-teal-1),var(--c-teal-2)); color:#fff; box-shadow:0 4px 12px rgba(11,83,69,0.24); }
+    .btn-primary:hover { filter:brightness(1.08); box-shadow:0 8px 20px rgba(11,83,69,0.32); transform:translateY(-1px); }
+    .btn-solid-green { background:linear-gradient(135deg,var(--c-green-1),var(--c-green-2)); color:#fff; box-shadow:0 4px 12px rgba(4,120,87,0.24); }
+    .btn-solid-green:hover { filter:brightness(1.07); box-shadow:0 8px 20px rgba(4,120,87,0.32); transform:translateY(-1px); }
+    .btn-outline { background:#fff; color:#42586e; border:1.5px solid #e2e8f0; }
+    .btn-outline:hover { background:var(--c-blue-soft); color:var(--c-blue-1); border-color:var(--c-blue-border); box-shadow:0 4px 12px rgba(29,78,216,0.14); transform:translateY(-1px); }
+    .btn-danger { background:var(--c-red-soft); color:var(--c-red-1); border:1.5px solid var(--c-red-border); }
+    .btn-danger:hover { background:var(--c-red-soft2); border-color:var(--c-red-2); box-shadow:0 4px 12px rgba(185,28,28,0.18); transform:translateY(-1px); }
+    .btn-success { background:var(--c-green-soft); color:var(--c-green-1); border:1.5px solid var(--c-green-border); }
+    .btn-success:hover { background:var(--c-green-soft2); border-color:var(--c-green-2); box-shadow:0 4px 12px rgba(4,120,87,0.18); transform:translateY(-1px); }
+    .btn-warning, .btn-block { background:var(--c-amber-soft); color:var(--c-amber-1); border:1.5px solid var(--c-amber-border); }
+    .btn-warning:hover, .btn-block:hover { background:var(--c-amber-soft2); border-color:var(--c-amber-2); box-shadow:0 4px 12px rgba(180,83,9,0.18); transform:translateY(-1px); }
+    .btn-soft-teal { background:linear-gradient(135deg,var(--c-teal-soft),var(--c-teal-soft2)); color:var(--c-teal-1); border:1.5px solid var(--c-teal-border); }
+    .btn-soft-teal:hover { border-color:var(--c-teal-2); box-shadow:0 4px 12px rgba(11,83,69,0.18); transform:translateY(-1px); }
+    .btn-soft-green { background:linear-gradient(135deg,var(--c-green-soft),var(--c-green-soft2)); color:var(--c-green-1); border:1.5px solid var(--c-green-border); }
+    .btn-soft-green:hover { border-color:var(--c-green-2); box-shadow:0 4px 12px rgba(4,120,87,0.18); transform:translateY(-1px); }
+    .btn-soft-blue { background:linear-gradient(135deg,var(--c-blue-soft),var(--c-blue-soft2)); color:var(--c-blue-1); border:1.5px solid var(--c-blue-border); }
+    .btn-soft-blue:hover { border-color:var(--c-blue-2); box-shadow:0 4px 12px rgba(29,78,216,0.18); transform:translateY(-1px); }
+    .btn-soft-violet { background:linear-gradient(135deg,var(--c-violet-soft),var(--c-violet-soft2)); color:var(--c-violet-1); border:1.5px solid var(--c-violet-border); }
+    .btn-soft-violet:hover { border-color:var(--c-violet-2); box-shadow:0 4px 12px rgba(109,40,217,0.18); transform:translateY(-1px); }
+    .btn-soft-amber { background:linear-gradient(135deg,var(--c-amber-soft),var(--c-amber-soft2)); color:var(--c-amber-1); border:1.5px solid var(--c-amber-border); }
+    .btn-soft-amber:hover { border-color:var(--c-amber-2); box-shadow:0 4px 12px rgba(180,83,9,0.18); transform:translateY(-1px); }
+    .btn-xs { display:inline-flex; align-items:center; justify-content:center; gap:4px; padding:4px 10px; border-radius:7px; font-size:0.7rem; font-family:inherit; font-weight:700; line-height:1.25; cursor:pointer; border:1px solid transparent; transition:all 0.2s; }
     .filtros-rapidos { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; }
-    .filtro-btn { padding: 6px 14px; border-radius: 20px; font-size: 0.78rem; font-family: inherit; font-weight: 600; cursor: pointer; border: 2px solid #e2e8f0; background: #fff; color: #64748b; transition: all 0.2s; }
-    .filtro-btn.active { background: #0b5345; color: #fff; border-color: #0b5345; }
-    .filtro-btn:hover:not(.active) { border-color: #1a9e8e; }
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; margin-bottom: 20px; }
-    .stat-card { background: #fff; padding: 16px; border-radius: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); cursor:pointer; transition:all 0.2s; }
-    .stat-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.1); transform:translateY(-2px); }
-    .stat-card .num { font-size: 1.6rem; font-weight: 800; color: #0b5345; }
-    .stat-card .label { font-size: 0.75rem; color: #64748b; margin-top: 4px; }
-    .stat-card.danger .num { color: #991b1b; }
-    .stat-card.success .num { color: #065f46; }
+    .filtro-btn { padding:6px 14px; border-radius:20px; font-size:0.78rem; font-family:inherit; font-weight:700; cursor:pointer; border:2px solid #e2e8f0; background:#fff; color:#64748b; transition:all 0.2s; }
+    .filtro-btn:hover:not(.active) { transform:translateY(-1px); }
+    .filtro-btn[data-filter="todas"] { background:var(--c-teal-soft); color:var(--c-teal-1); border-color:var(--c-teal-border); }
+    .filtro-btn[data-filter="todas"]:hover:not(.active) { border-color:var(--c-teal-2); background:var(--c-teal-soft2); }
+    .filtro-btn[data-filter="todas"].active { background:linear-gradient(135deg,var(--c-teal-1),var(--c-teal-2)); color:#fff; border-color:transparent; box-shadow:0 4px 12px rgba(11,83,69,0.28); }
+    .filtro-btn[data-filter="hoy"] { background:var(--c-green-soft); color:var(--c-green-1); border-color:var(--c-green-border); }
+    .filtro-btn[data-filter="hoy"]:hover:not(.active) { border-color:var(--c-green-2); background:var(--c-green-soft2); }
+    .filtro-btn[data-filter="hoy"].active { background:linear-gradient(135deg,var(--c-green-1),var(--c-green-2)); color:#fff; border-color:transparent; box-shadow:0 4px 12px rgba(4,120,87,0.28); }
+    .filtro-btn[data-filter="proximas"] { background:var(--c-blue-soft); color:var(--c-blue-1); border-color:var(--c-blue-border); }
+    .filtro-btn[data-filter="proximas"]:hover:not(.active) { border-color:var(--c-blue-2); background:var(--c-blue-soft2); }
+    .filtro-btn[data-filter="proximas"].active { background:linear-gradient(135deg,var(--c-blue-1),var(--c-blue-2)); color:#fff; border-color:transparent; box-shadow:0 4px 12px rgba(29,78,216,0.28); }
+    .filtro-btn[data-filter="pasadas"] { background:var(--c-violet-soft); color:var(--c-violet-1); border-color:var(--c-violet-border); }
+    .filtro-btn[data-filter="pasadas"]:hover:not(.active) { border-color:var(--c-violet-2); background:var(--c-violet-soft2); }
+    .filtro-btn[data-filter="pasadas"].active { background:linear-gradient(135deg,var(--c-violet-1),var(--c-violet-2)); color:#fff; border-color:transparent; box-shadow:0 4px 12px rgba(109,40,217,0.28); }
+    .filtro-btn[data-filter="canceladas"] { background:var(--c-red-soft); color:var(--c-red-1); border-color:var(--c-red-border); }
+    .filtro-btn[data-filter="canceladas"]:hover:not(.active) { border-color:var(--c-red-2); background:var(--c-red-soft2); }
+    .filtro-btn[data-filter="canceladas"].active { background:linear-gradient(135deg,var(--c-red-1),var(--c-red-2)); color:#fff; border-color:transparent; box-shadow:0 4px 12px rgba(185,28,28,0.28); }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .stat-card { position: relative; overflow: hidden; background: #fff; padding: 18px 16px 16px; border-radius: 16px; box-shadow: 0 4px 14px rgba(0,0,0,0.08); cursor:pointer; transition:transform 0.2s, box-shadow 0.2s, filter 0.2s; }
+    .stat-card:hover { transform:translateY(-3px); filter:brightness(1.04); }
+    .stat-card::after { content:''; position:absolute; width:84px; height:84px; right:-26px; bottom:-34px; border-radius:50%; background:rgba(255,255,255,0.16); pointer-events:none; }
+    .stat-card .num { font-size: 1.7rem; font-weight: 800; color: #fff; line-height:1.1; }
+    .stat-card .label { font-size: 0.75rem; font-weight:600; color: rgba(255,255,255,0.92); margin-top: 6px; letter-spacing:0.01em; }
+    .stat-card .stat-icon { position:absolute; top:12px; right:12px; width:30px; height:30px; border-radius:10px; background:rgba(255,255,255,0.22); display:grid; place-items:center; font-size:0.95rem; line-height:1; }
+    .stat-card.total { background: linear-gradient(135deg,#0b5345 0%,#1a9e8e 100%); box-shadow:0 6px 16px rgba(11,83,69,0.32); }
+    .stat-card.today { background: linear-gradient(135deg,#047857 0%,#10b981 100%); box-shadow:0 6px 16px rgba(4,120,87,0.30); }
+    .stat-card.upcoming { background: linear-gradient(135deg,#1d4ed8 0%,#38bdf8 100%); box-shadow:0 6px 16px rgba(29,78,216,0.30); }
+    .stat-card.cancelled { background: linear-gradient(135deg,#b91c1c 0%,#f87171 100%); box-shadow:0 6px 16px rgba(185,28,28,0.30); }
+    .stat-card.attended { background: linear-gradient(135deg,#6d28d9 0%,#a78bfa 100%); box-shadow:0 6px 16px rgba(109,40,217,0.30); }
+    .stat-card.total:hover { box-shadow:0 12px 26px rgba(11,83,69,0.40); }
+    .stat-card.today:hover { box-shadow:0 12px 26px rgba(4,120,87,0.38); }
+    .stat-card.upcoming:hover { box-shadow:0 12px 26px rgba(29,78,216,0.38); }
+    .stat-card.cancelled:hover { box-shadow:0 12px 26px rgba(185,28,28,0.38); }
+    .stat-card.attended:hover { box-shadow:0 12px 26px rgba(109,40,217,0.38); }
     .table-wrapper { background: #fff; border-radius: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
     th { background: #0b5345; color: #fff; text-align: left; padding: 10px 10px; font-weight: 600; white-space: nowrap; }
@@ -110,6 +179,21 @@
     .modal-box .modal-actions button { flex: 1; padding: 12px; border-radius: 12px; font-size: 0.85rem; font-weight: 600; font-family: inherit; cursor: pointer; border: none; transition: all 0.2s; }
     .modal-box .patient-info { font-size: 0.82rem; color: #64748b; margin-bottom: 16px; text-align: center; }
     .modal-box .patient-info strong { color: #1a2a3a; }
+    #modalConfirm { background: rgba(0, 0, 0, 0.75); }
+    #modalConfirm .modal-box { border: 3px solid #dc2626; box-shadow: 0 24px 80px rgba(220, 38, 38, 0.45); max-width: 460px; padding: 30px 26px 24px; }
+    #modalConfirm h3 { font-size: 1.35rem; color: #991b1b; line-height: 1.25; margin-bottom: 10px; }
+    body.dark #modalConfirm h3 { color: #fecaca; }
+    .modal-box .confirm-icono { font-size: 3rem; text-align: center; margin-bottom: 6px; line-height: 1; }
+    .modal-box .confirm-detalle { background: #fef2f2; border: 2px solid #fca5a5; border-radius: 12px; padding: 14px 16px; margin: 16px 0 6px; font-size: 1rem; color: #1a2a3a; }
+    .modal-box .confirm-detalle .fila { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 7px 0; border-bottom: 1px solid #fecaca; }
+    .modal-box .confirm-detalle .fila:last-child { border-bottom: none; }
+    .modal-box .confirm-detalle .fila span { color: #64748b; font-weight: 600; }
+    .modal-box .confirm-detalle .fila strong { color: #991b1b; text-align: right; font-size: 1.1rem; }
+    body.dark .modal-box .confirm-detalle { background: #3b1a1a; border-color: #b91c1c; }
+    body.dark .modal-box .confirm-detalle .fila { border-bottom-color: #7f1d1d; }
+    body.dark .modal-box .confirm-detalle .fila span { color: #fca5a5; }
+    body.dark .modal-box .confirm-detalle .fila strong { color: #fff; }
+    #modalConfirm .modal-actions button { padding: 14px; font-size: 0.95rem; }
     .bloqueo-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f1f5f9; font-size: 0.85rem; }
     .bloqueo-item:last-child { border-bottom: none; }
     .auth-loading { position:fixed; inset:0; background:#f1f5f9; z-index:9999; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:16px; }
@@ -168,9 +252,10 @@
       .btn-sm, .btn, .filtro-btn { font-size: 0.85rem; padding: 12px 14px; max-width: 100%; box-sizing: border-box; white-space: normal; }
       .filtros-rapidos { flex-wrap: wrap; }
       .stats { grid-template-columns: repeat(2, 1fr); gap: 8px; }
-      .stat-card { padding: 10px; min-width: 0; }
+      .stat-card { padding: 12px 10px 10px; border-radius: 14px; }
       .stat-card .num { font-size: 1.3rem; }
-      .stat-card .label { font-size: 0.7rem; }
+      .stat-card .label { font-size: 0.7rem; margin-top:4px; }
+      .stat-card .stat-icon { width:24px; height:24px; font-size:0.75rem; border-radius:8px; top:8px; right:8px; background:rgba(255,255,255,0.24); }
       .table-wrapper { overflow-x: hidden; max-width: 100%; }
       table { max-width: 100%; }
       th, td { padding: 8px 6px; font-size: 0.85rem; max-width: 100%; overflow-wrap: anywhere; word-break: break-word; }
@@ -230,23 +315,23 @@
         <input type="text" class="search-box" id="searchBox" placeholder="Buscar...">
         <input type="date" id="filtroFecha" style="padding:10px 12px;border:2px solid #e2e8f0;border-radius:10px;font-size:0.85rem;font-family:inherit;outline:none;">
         <a href="ficha.html" class="btn-sm btn-primary" style="text-decoration:none;display:inline-flex;align-items:center">📋 Ficha clínica</a>
-        <a href="historial.html" class="btn-sm btn-outline" style="text-decoration:none;display:inline-flex;align-items:center">🗂 Historial</a>
-        <button class="btn-sm btn-primary" id="btnNuevaCita">+ Nueva</button>
+        <a href="historial.html" class="btn-sm btn-soft-teal" style="text-decoration:none;display:inline-flex;align-items:center">🗂 Historial</a>
+        <button class="btn-sm btn-solid-green" id="btnNuevaCita">+ Nueva</button>
         <button class="btn-sm btn-block" id="btnBloquear">Bloquear</button>
-        <button class="btn-sm btn-outline" id="btnExportar">CSV</button>
-        <button class="btn-sm btn-outline" id="btnToggleView">📅 Calendario</button>
-        <button class="btn-sm btn-outline" id="btnPacientes">👥 Pacientes</button>
-        <button class="btn-sm btn-outline" id="btnStats">📊 Stats</button>
-        <button class="btn-sm btn-outline" id="btnTratamientos">🏥 Tratamientos</button>
-        <button class="btn-sm btn-outline" id="btnAyuda">❓ Ayuda</button>
-        <button class="btn-sm btn-outline" id="btnPushReactivar" title="Reactivar notificaciones push">🔔 Push</button>
+        <button class="btn-sm btn-soft-blue" id="btnExportar">CSV</button>
+        <button class="btn-sm btn-soft-blue" id="btnToggleView">📅 Calendario</button>
+        <button class="btn-sm btn-soft-violet" id="btnPacientes">👥 Pacientes</button>
+        <button class="btn-sm btn-soft-teal" id="btnStats">📊 Stats</button>
+        <button class="btn-sm btn-soft-violet" id="btnTratamientos">🏥 Tratamientos</button>
+        <button class="btn-sm btn-soft-amber" id="btnAyuda">❓ Ayuda</button>
+        <button class="btn-sm btn-soft-green" id="btnPushReactivar" title="Reactivar notificaciones push">🔔 Push</button>
 </div>
     </div>
 
     <div id="statsView">
       <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px">
         <select id="statsYear" style="padding:8px;border:2px solid #e2e8f0;border-radius:8px;font-family:inherit;font-size:0.85rem"></select>
-        <button class="btn-sm btn-outline" id="btnStatsRefresh">Actualizar</button>
+        <button class="btn-sm btn-soft-teal" id="btnStatsRefresh">Actualizar</button>
       </div>
       <div class="stats-chart"><h3>📊 Pacientes por mes</h3><div class="bar-chart" id="chartMeses"></div></div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
@@ -268,11 +353,11 @@
     </div>
 
     <div class="stats">
-      <div class="stat-card"><div class="num" id="totalCitas">0</div><div class="label">Total</div></div>
-      <div class="stat-card success"><div class="num" id="citasHoy">0</div><div class="label">Hoy</div></div>
-      <div class="stat-card"><div class="num" id="citasProximas">0</div><div class="label">Próximas</div></div>
-      <div class="stat-card danger"><div class="num" id="citasCanceladas">0</div><div class="label">Canceladas</div></div>
-      <div class="stat-card success"><div class="num" id="citasAtendidasHoy">0</div><div class="label">Atendidas hoy</div></div>
+      <div class="stat-card total"><span class="stat-icon" aria-hidden="true">📋</span><div class="num" id="totalCitas">0</div><div class="label">Total</div></div>
+      <div class="stat-card today"><span class="stat-icon" aria-hidden="true">📅</span><div class="num" id="citasHoy">0</div><div class="label">Hoy</div></div>
+      <div class="stat-card upcoming"><span class="stat-icon" aria-hidden="true">⏳</span><div class="num" id="citasProximas">0</div><div class="label">Próximas</div></div>
+      <div class="stat-card cancelled"><span class="stat-icon" aria-hidden="true">❌</span><div class="num" id="citasCanceladas">0</div><div class="label">Canceladas</div></div>
+      <div class="stat-card attended"><span class="stat-icon" aria-hidden="true">✅</span><div class="num" id="citasAtendidasHoy">0</div><div class="label">Atendidas hoy</div></div>
     </div>
 
     <div class="filtros-rapidos" id="filtrosRapidos">
@@ -321,8 +406,10 @@
   <!-- Modal Confirmar -->
   <div class="modal-overlay" id="modalConfirm" style="z-index:2000">
     <div class="modal-box">
+      <div class="confirm-icono" id="modalIcono">⚠️</div>
       <h3 id="modalTitulo">Confirmar</h3>
       <p id="modalTexto" style="text-align:center;color:#64748b;font-size:0.85rem;"></p>
+      <div id="modalDetalle" class="confirm-detalle" style="display:none"></div>
       <div class="modal-actions"><button id="modalNo" style="background:#f1f5f9;color:#64748b;">Cancelar</button><button id="modalSi" style="background:#dc2626;color:#fff;">Confirmar</button></div>
     </div>
   </div>
@@ -501,7 +588,7 @@
           <button id="blAgregarFeriado" class="btn-xs btn-primary" style="margin-bottom:1px">+</button>
         </div>
       </details>
-      <div class="modal-actions"><button id="blCerrar" style="background:#f1f5f9;color:#64748b;">Cerrar</button><button id="blGuardar" style="background:#5b21b6;color:#fff;">Bloquear</button></div>
+      <div class="modal-actions"><button id="blCerrar" style="background:#f1f5f9;color:#64748b;">Cerrar</button><button id="blGuardar" style="background:#b45309;color:#fff;">Bloquear</button></div>
       <div style="margin-top:16px;border-top:1px solid #e2e8f0;padding-top:12px;">
         <h4 style="font-size:0.85rem;color:#1a2a3a;margin-bottom:8px;">Bloqueos existentes</h4>
         <div id="bloqueosLista"></div>
@@ -564,6 +651,7 @@
     const modalConfirm = document.getElementById('modalConfirm');
     const modalTitulo = document.getElementById('modalTitulo');
     const modalTexto = document.getElementById('modalTexto');
+    const modalDetalle = document.getElementById('modalDetalle');
     const modalSi = document.getElementById('modalSi');
     const modalNo = document.getElementById('modalNo');
 
@@ -628,10 +716,28 @@
       } catch (e) { console.error('Error cargando fichas:', e); }
     }
 
-    function confirmar(titulo, texto, color, cb) {
+    function confirmar(titulo, texto, color, cb, opciones = {}) {
       modalTitulo.textContent = titulo;
       modalTexto.textContent = texto;
       modalSi.style.background = color || '#dc2626';
+      modalSi.textContent = opciones.botonSi || 'Confirmar';
+      modalNo.textContent = opciones.botonNo || 'Cancelar';
+      modalDetalle.innerHTML = '';
+      if (opciones.paciente || opciones.fecha || opciones.hora) {
+        const agregarFila = (etiqueta, valor) => {
+          if (!valor) return;
+          const fila = document.createElement('div'); fila.className = 'fila';
+          const label = document.createElement('span'); label.textContent = etiqueta;
+          const dato = document.createElement('strong'); dato.textContent = valor;
+          fila.append(label, dato); modalDetalle.appendChild(fila);
+        };
+        agregarFila('Paciente', opciones.paciente);
+        agregarFila('Fecha', opciones.fecha);
+        agregarFila('Hora', opciones.hora);
+        modalDetalle.style.display = 'block';
+      } else {
+        modalDetalle.style.display = 'none';
+      }
       pendingConfirmCb = cb;
       modalConfirm.classList.add('show');
     }
@@ -862,8 +968,8 @@
         html += `<button class="btn-xs btn-outline" data-id="${ev.id}" data-paciente="${ev.paciente}" data-telefono="${ev.telefono}" data-email="${ev.email}" data-fecha="${ev.fecha}" data-hora="${ev.hora}" data-action="editar">✏️ Editar</button>`;
         html += `<button class="btn-xs btn-outline" data-id="${ev.id}" data-paciente="${ev.paciente}" data-monto="${ev.monto || ''}" data-metodo="${ev.metodo_pago || ''}" data-fecha="${ev.fecha}" data-hora="${ev.hora}" data-action="pago">💰 Pago</button>`;
         html += `<button class="btn-xs btn-outline" data-id="${ev.id}" data-paciente="${ev.paciente}" data-action="historial">📋 Historial</button>`;
-        html += `<button class="btn-xs btn-danger" data-id="${ev.id}" data-paciente="${ev.paciente}" data-action="cancel">Cancelar</button>`;
-        html += `<button class="btn-xs btn-danger mobile-hide" data-id="${ev.id}" data-action="eliminar" style="background:#fef2f2;color:#991b1b;border:1px solid #fecaca;opacity:0.5">Eliminar</button>`;
+        html += `<button class="btn-xs btn-danger" data-id="${ev.id}" data-paciente="${ev.paciente}" data-fecha="${ev.fecha}" data-hora="${ev.hora}" data-action="cancel">Cancelar</button>`;
+        html += `<button class="btn-xs btn-danger mobile-hide" data-id="${ev.id}" data-paciente="${ev.paciente}" data-fecha="${ev.fecha}" data-hora="${ev.hora}" data-action="eliminar" style="background:#fef2f2;color:#991b1b;border:1px solid #fecaca;opacity:0.5">Eliminar</button>`;
         html += `<button class="btn-xs btn-primary" data-id="${ev.id}" data-paciente="${ev.paciente}" data-fecha="${ev.fecha}" data-hora="${ev.hora}" data-action="reagendar">Reagendar</button>`;
         html += '</div></td>';
         tr.innerHTML = html;
@@ -877,21 +983,22 @@
         cambiarEstado(b.dataset.id, 'noasistio', '¿Marcar como no asistió?');
       }));
       document.querySelectorAll('[data-action="cancel"]').forEach(b => b.addEventListener('click', () => {
-        const id = b.dataset.id, pac = b.dataset.paciente;
-        confirmar('Cancelar cita', `¿Cancelar la cita de ${pac}? Se enviará aviso.`, '#dc2626', async () => {
+        const id = b.dataset.id, pac = b.dataset.paciente, fecha = b.dataset.fecha, hora = b.dataset.hora;
+        confirmar('¿Está seguro que quiere cancelar la cita?', 'Se enviará un aviso al paciente y a Isabel.', '#dc2626', async () => {
           try {
             const r = await fetch(`${API}/admin/citas/${id}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ estado: 'cancelada' }) });
             const d = await r.json();
             if (d.success) { showToast('Cita cancelada', 'success'); cargarCitas(); }
             else showToast('Error: ' + (d.error || ''), 'error');
           } catch (e) { showToast('Error de conexión', 'error'); }
-        });
+        }, { paciente: pac, fecha, hora, botonNo: 'No, volver', botonSi: 'Sí, cancelar cita' });
       }));
       document.querySelectorAll('[data-action="eliminar"]').forEach(b => b.addEventListener('click', () => {
-        confirmar('Eliminar permanentemente', '¿Eliminar del calendario? No se puede deshacer.', '#dc2626', () => {
+        const pac = b.dataset.paciente, fecha = b.dataset.fecha, hora = b.dataset.hora;
+        confirmar('¿Está seguro que quiere eliminar la cita?', 'Esta acción es permanente y no se puede deshacer.', '#dc2626', () => {
           fetch(`${API}/admin/citas/${b.dataset.id}`, { method: 'DELETE' })
             .then(r => r.json()).then(d => { if (d.success) { showToast('Eliminada', 'success'); cargarCitas(); } else showToast('Error: ' + (d.error || ''), 'error'); });
-        });
+        }, { paciente: pac, fecha, hora, botonNo: 'No, volver', botonSi: 'Sí, eliminar cita' });
       }));
       document.querySelectorAll('[data-action="reagendar"]').forEach(b => b.addEventListener('click', () => {
         pendingReagendarId = b.dataset.id; pendingReagendarPaciente = b.dataset.paciente;

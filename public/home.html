@@ -278,20 +278,22 @@
     }
 
     .service-card {
-      background: var(--pale-pink);
+      background: linear-gradient(135deg, var(--card-from, var(--pale-pink)), var(--card-to, #fff));
+      border: 1px solid var(--card-border, rgba(26,82,118,0.10));
       border-radius: var(--radius);
       padding: 22px 24px;
       display: flex;
       align-items: center;
       gap: 16px;
-      box-shadow: var(--shadow);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.10);
       transition: all 0.3s ease;
       cursor: default;
     }
 
     .service-card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.18);
+      border-color: var(--card-accent, var(--turquoise));
     }
 
     .service-card .icon {
@@ -299,7 +301,8 @@
       width: 48px;
       height: 48px;
       border-radius: 14px;
-      background: linear-gradient(135deg, var(--turquoise), var(--green-medium));
+      background: linear-gradient(135deg, var(--card-accent, var(--turquoise)), var(--card-accent2, var(--green-medium)));
+      box-shadow: 0 6px 16px var(--card-icon-shadow, rgba(26,158,142,0.35));
       display: flex;
       align-items: center;
       justify-content: center;
@@ -314,7 +317,7 @@
     .service-card h3 {
       font-size: 1rem;
       font-weight: 700;
-      color: var(--blue-medical);
+      color: var(--card-heading, var(--blue-medical));
       margin-bottom: 2px;
     }
 
@@ -322,6 +325,36 @@
       font-size: 0.82rem;
       color: #4a6a7a;
       font-weight: 400;
+    }
+
+    /* Colores por servicio */
+    .services-grid .service-card:nth-child(1) {
+      --card-from: #e9fbf4; --card-to: #d3f4e6; --card-accent: #0f766e; --card-accent2: #2dd4bf;
+      --card-border: rgba(15,118,110,0.20); --card-heading: #0b5345; --card-icon-shadow: rgba(15,118,110,0.32);
+    }
+    .services-grid .service-card:nth-child(2) {
+      --card-from: #eaf1ff; --card-to: #d8e6ff; --card-accent: #1d4ed8; --card-accent2: #60a5fa;
+      --card-border: rgba(29,78,216,0.18); --card-heading: #1e3a8a; --card-icon-shadow: rgba(29,78,216,0.30);
+    }
+    .services-grid .service-card:nth-child(3) {
+      --card-from: #fff0f4; --card-to: #ffe0e8; --card-accent: #be123c; --card-accent2: #fb7185;
+      --card-border: rgba(190,18,60,0.18); --card-heading: #9f1239; --card-icon-shadow: rgba(190,18,60,0.28);
+    }
+    .services-grid .service-card:nth-child(4) {
+      --card-from: #fff7e8; --card-to: #ffeccd; --card-accent: #b45309; --card-accent2: #fbbf24;
+      --card-border: rgba(180,83,9,0.20); --card-heading: #92400e; --card-icon-shadow: rgba(180,83,9,0.28);
+    }
+    .services-grid .service-card:nth-child(5) {
+      --card-from: #f3edff; --card-to: #e6daff; --card-accent: #6d28d9; --card-accent2: #a78bfa;
+      --card-border: rgba(109,40,217,0.18); --card-heading: #5b21b6; --card-icon-shadow: rgba(109,40,217,0.28);
+    }
+    .services-grid .service-card:nth-child(6) {
+      --card-from: #e8f7fc; --card-to: #d5eef9; --card-accent: #0e7490; --card-accent2: #38bdf8;
+      --card-border: rgba(14,116,144,0.18); --card-heading: #0e7490; --card-icon-shadow: rgba(14,116,144,0.28);
+    }
+    .services-grid .service-card:nth-child(7) {
+      --card-from: #ebfaf0; --card-to: #d8f5e3; --card-accent: #15803d; --card-accent2: #4ade80;
+      --card-border: rgba(21,128,61,0.18); --card-heading: #166534; --card-icon-shadow: rgba(21,128,61,0.28);
     }
 
     /* ========== GALLERY ========== */
